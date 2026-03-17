@@ -2,6 +2,7 @@ use zed_extension_api as zed;
 use zed::{Extension, SlashCommand, SlashCommandOutput, Worktree};
 
 mod namespace;
+mod generator;
 
 struct PhpToolsExtension;
 
