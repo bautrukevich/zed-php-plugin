@@ -36,6 +36,9 @@ pub struct Psr4Mapping {
 
 impl Psr4Mapping {
     /// Parse from the raw text of a composer.json file.
+    ///
+    /// **Note:** When a prefix maps to an array of directories (the array form of PSR-4),
+    /// only the **first** directory in the array is used. Subsequent directories are ignored.
     pub fn from_json(json: &str) -> Result<Self, String> {
         let composer: ComposerJson = serde_json::from_str(json)
             .map_err(|e| format!("Failed to parse composer.json: {}", e))?;
@@ -44,6 +47,11 @@ impl Psr4Mapping {
 
         fn collect(map: &HashMap<String, Psr4Value>, out: &mut Vec<(String, String)>) {
             for (prefix, value) in map {
+                // PSR-4 prefixes must end with '\\' (or be empty for the global fallback).
+                // Skip malformed entries silently.
+                if !prefix.is_empty() && !prefix.ends_with('\\') {
+                    continue;
+                }
                 let dir = value.first_dir().to_string();
                 if !dir.is_empty() {
                     out.push((prefix.clone(), dir));
@@ -196,5 +204,22 @@ mod tests {
             m.resolve_file_path("App\\MyService"),
             Some("src/MyService.php".into())
         );
+    }
+
+    #[test]
+    fn test_malformed_prefix_without_trailing_backslash_is_skipped() {
+        // Prefix "App" (no trailing \\) is malformed PSR-4 and should not match anything,
+        // even if the FQN starts with "App".
+        let malformed = r#"{ "autoload": { "psr-4": { "App": "src/" } } }"#;
+        // A malformed-only composer.json has no valid entries → should return Err
+        assert!(Psr4Mapping::from_json(malformed).is_err());
+    }
+
+    #[test]
+    fn test_empty_array_path_is_discarded() {
+        // An entry with an empty array of paths produces no valid mapping.
+        // If it's the only entry, from_json should return Err (no valid entries).
+        let empty_array = r#"{ "autoload": { "psr-4": { "App\\": [] } } }"#;
+        assert!(Psr4Mapping::from_json(empty_array).is_err());
     }
 }
