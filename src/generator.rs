@@ -19,7 +19,15 @@ impl PhpFileType {
     }
 }
 
-/// Generate PHP file content: opening tag, strict_types, namespace, type declaration.
+/// Generate PHP file content for the given type, namespace, and short class name.
+///
+/// # Preconditions
+/// - `namespace` must be a non-empty, valid PHP namespace (e.g. `App\Services`)
+/// - `short_name` must be a valid PHP identifier (e.g. `PaymentService`); validate with
+///   `namespace::is_valid_php_identifier` before calling
+///
+/// Callers are responsible for validation; passing empty or invalid inputs will produce
+/// syntactically invalid PHP.
 pub fn generate(file_type: PhpFileType, namespace: &str, short_name: &str) -> String {
     format!(
         "<?php\n\ndeclare(strict_types=1);\n\nnamespace {};\n\n{} {}\n{{\n}}\n",
@@ -45,26 +53,37 @@ mod tests {
     #[test]
     fn test_interface_output() {
         let result = generate(PhpFileType::Interface, "App\\Contracts", "PaymentInterface");
-        assert!(result.contains("interface PaymentInterface"));
-        assert!(result.contains("namespace App\\Contracts;"));
+        assert_eq!(
+            result,
+            "<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\Contracts;\n\ninterface PaymentInterface\n{\n}\n"
+        );
     }
 
     #[test]
     fn test_enum_output() {
         let result = generate(PhpFileType::Enum, "App\\Enums", "Status");
-        assert!(result.contains("enum Status"));
+        assert_eq!(
+            result,
+            "<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\Enums;\n\nenum Status\n{\n}\n"
+        );
     }
 
     #[test]
     fn test_trait_output() {
         let result = generate(PhpFileType::Trait, "App\\Concerns", "HasTimestamps");
-        assert!(result.contains("trait HasTimestamps"));
+        assert_eq!(
+            result,
+            "<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\Concerns;\n\ntrait HasTimestamps\n{\n}\n"
+        );
     }
 
     #[test]
     fn test_abstract_class_output() {
         let result = generate(PhpFileType::AbstractClass, "App\\Models", "BaseModel");
-        assert!(result.contains("abstract class BaseModel"));
+        assert_eq!(
+            result,
+            "<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\Models;\n\nabstract class BaseModel\n{\n}\n"
+        );
     }
 
     #[test]
