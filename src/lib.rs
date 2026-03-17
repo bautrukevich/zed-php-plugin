@@ -1,6 +1,8 @@
 use zed_extension_api as zed;
 use zed::{Extension, SlashCommand, SlashCommandOutput, Worktree};
 
+mod namespace;
+
 struct PhpToolsExtension;
 
 impl Extension for PhpToolsExtension {
