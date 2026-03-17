@@ -21,10 +21,17 @@ impl Extension for PhpToolsExtension {
         args: Vec<String>,
         worktree: Option<&Worktree>,
     ) -> Result<SlashCommandOutput, String> {
-        let fqn = args.join(" ").trim().to_string();
+        if args.len() != 1 {
+            return Err(format!(
+                "Usage: /{} App\\Namespace\\ClassName",
+                command.name
+            ));
+        }
+        // Normalize: strip surrounding whitespace and any leading backslash.
+        let fqn = args[0].trim().trim_start_matches('\\').to_string();
         if fqn.is_empty() {
             return Err(format!(
-                "Usage: /{} App\\\\Namespace\\\\ClassName",
+                "Usage: /{} App\\Namespace\\ClassName",
                 command.name
             ));
         }
@@ -122,6 +129,7 @@ fn write_file_via_sh(absolute_path: &str, content: &str) -> Result<(), String> {
 /// Return the parent directory of a path string (everything before the last '/').
 fn parent_dir(path: &str) -> String {
     match path.rfind('/') {
+        Some(0) => "/".to_string(),
         Some(i) => path[..i].to_string(),
         None => ".".to_string(),
     }
@@ -151,3 +159,67 @@ fn base64_encode(input: &[u8]) -> String {
 }
 
 zed::register_extension!(PhpToolsExtension);
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_parent_dir_nested() {
+        assert_eq!(parent_dir("/a/b/c"), "/a/b");
+    }
+
+    #[test]
+    fn test_parent_dir_no_slash() {
+        assert_eq!(parent_dir("foo"), ".");
+    }
+
+    #[test]
+    fn test_parent_dir_root_file() {
+        assert_eq!(parent_dir("/Foo.php"), "/");
+    }
+
+    #[test]
+    fn test_parent_dir_single_level() {
+        assert_eq!(parent_dir("/project/Foo.php"), "/project");
+    }
+
+    #[test]
+    fn test_shell_single_quote_plain() {
+        assert_eq!(shell_single_quote("hello"), "'hello'");
+    }
+
+    #[test]
+    fn test_shell_single_quote_with_embedded_quote() {
+        // it's → 'it'\''s'
+        assert_eq!(shell_single_quote("it's"), "'it'\\''s'");
+    }
+
+    #[test]
+    fn test_shell_single_quote_empty() {
+        assert_eq!(shell_single_quote(""), "''");
+    }
+
+    #[test]
+    fn test_base64_encode_empty() {
+        assert_eq!(base64_encode(b""), "");
+    }
+
+    #[test]
+    fn test_base64_encode_rfc4648_vector() {
+        // "Man" → "TWFu" (RFC 4648 §10 test vector)
+        assert_eq!(base64_encode(b"Man"), "TWFu");
+    }
+
+    #[test]
+    fn test_base64_encode_one_byte_padding() {
+        // "Ma" → "TWE=" (one padding char)
+        assert_eq!(base64_encode(b"Ma"), "TWE=");
+    }
+
+    #[test]
+    fn test_base64_encode_two_byte_padding() {
+        // "M" → "TQ==" (two padding chars)
+        assert_eq!(base64_encode(b"M"), "TQ==");
+    }
+}
