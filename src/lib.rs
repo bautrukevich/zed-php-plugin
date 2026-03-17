@@ -3,6 +3,7 @@ use zed::{Extension, SlashCommand, SlashCommandOutput, Worktree};
 
 mod namespace;
 mod generator;
+mod composer;
 
 struct PhpToolsExtension;
 
