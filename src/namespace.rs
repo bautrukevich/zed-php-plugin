@@ -2,7 +2,7 @@
 ///
 /// "App\\Services\\PaymentService" -> Ok(("App\\Services", "PaymentService"))
 pub fn split_fqn(fqn: &str) -> Result<(String, String), String> {
-    let normalized = fqn.trim().trim_matches('\\').to_string();
+    let normalized = fqn.trim().trim_start_matches('\\').to_string();
     match normalized.rfind('\\') {
         Some(pos) => Ok((
             normalized[..pos].to_string(),
@@ -16,6 +16,17 @@ pub fn split_fqn(fqn: &str) -> Result<(String, String), String> {
 }
 
 /// Return true if `name` is a valid PHP identifier (class/interface/etc. name).
+///
+/// # Unicode behaviour
+///
+/// This function uses [`char::is_alphabetic`] and [`char::is_alphanumeric`], which
+/// accept the full Unicode alphabetic/alphanumeric range (e.g. `é`, `中`). PHP's
+/// actual identifier grammar allows `[a-zA-Z_\x80-\xFF]` for the first character and
+/// `[a-zA-Z0-9_\x80-\xFF]` for subsequent characters — ASCII letters/digits/underscore
+/// plus raw bytes ≥ 0x80. This implementation is therefore broader than the PHP spec:
+/// it accepts Unicode letters that PHP does not. For the expected ASCII use cases this
+/// distinction is irrelevant, but callers should be aware of the gap if non-ASCII input
+/// is possible.
 pub fn is_valid_php_identifier(name: &str) -> bool {
     if name.is_empty() {
         return false;
