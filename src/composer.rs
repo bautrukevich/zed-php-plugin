@@ -52,8 +52,14 @@ impl Psr4Mapping {
                 if !prefix.is_empty() && !prefix.ends_with('\\') {
                     continue;
                 }
-                let dir = value.first_dir().to_string();
-                if !dir.is_empty() {
+                let raw_dir = value.first_dir();
+                if !raw_dir.is_empty() {
+                    // Normalize: always end with '/' so path concatenation is unambiguous.
+                    let dir = if raw_dir.ends_with('/') {
+                        raw_dir.to_string()
+                    } else {
+                        format!("{}/", raw_dir)
+                    };
                     out.push((prefix.clone(), dir));
                 }
             }
@@ -71,11 +77,9 @@ impl Psr4Mapping {
         }
 
         if entries.is_empty() {
-            return Err(
-                "No PSR-4 autoload entries found in composer.json. \
+            return Err("No PSR-4 autoload entries found in composer.json. \
                  Add an \"autoload\": { \"psr-4\": { ... } } section."
-                    .into(),
-            );
+                .into());
         }
 
         // Longest prefix first so a more-specific prefix is always tried before a shorter one.
@@ -213,6 +217,17 @@ mod tests {
         let malformed = r#"{ "autoload": { "psr-4": { "App": "src/" } } }"#;
         // A malformed-only composer.json has no valid entries → should return Err
         assert!(Psr4Mapping::from_json(malformed).is_err());
+    }
+
+    #[test]
+    fn test_dir_without_trailing_slash_is_normalized() {
+        // composer.json with "src" instead of "src/" — must still produce correct path.
+        let no_slash = r#"{ "autoload": { "psr-4": { "App\\": "src" } } }"#;
+        let m = Psr4Mapping::from_json(no_slash).unwrap();
+        assert_eq!(
+            m.resolve_file_path("App\\Services\\PaymentService"),
+            Some("src/Services/PaymentService.php".into())
+        );
     }
 
     #[test]
