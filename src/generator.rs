@@ -10,7 +10,7 @@ pub enum PhpFileType {
 impl PhpFileType {
     fn keyword(&self) -> &'static str {
         match self {
-            PhpFileType::Class => "class",
+            PhpFileType::Class => "final readonly class",
             PhpFileType::Interface => "interface",
             PhpFileType::Enum => "enum",
             PhpFileType::Trait => "trait",
@@ -46,7 +46,7 @@ mod tests {
         let result = generate(PhpFileType::Class, "App\\Services", "PaymentService");
         assert_eq!(
             result,
-            "<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\Services;\n\nclass PaymentService\n{\n}\n"
+            "<?php\n\ndeclare(strict_types=1);\n\nnamespace App\\Services;\n\nfinal readonly class PaymentService\n{\n}\n"
         );
     }
 
