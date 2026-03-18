@@ -46,8 +46,14 @@ fn main() {
         Command::Abstract { dir } => (dir, PhpFileType::AbstractClass),
     };
 
-    // Prompt for class name on stderr so it doesn't pollute stdout output.
-    eprint!("Class name: ");
+    // Prompt for identifier name on stderr so it doesn't pollute stdout output.
+    let label = match file_type {
+        PhpFileType::Class | PhpFileType::AbstractClass => "Class name",
+        PhpFileType::Interface => "Interface name",
+        PhpFileType::Enum => "Enum name",
+        PhpFileType::Trait => "Trait name",
+    };
+    eprint!("{}: ", label);
     io::stderr().flush().ok();
 
     let stdin = io::stdin();

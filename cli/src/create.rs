@@ -99,6 +99,9 @@ pub fn create_php_file(
     fs::create_dir_all(dir).map_err(|e| format!("Failed to create directories: {}", e))?;
 
     let file_path = dir.join(format!("{}.php", class_name));
+    if file_path.exists() {
+        return Err(format!("File already exists: {}", file_path.display()));
+    }
     fs::write(&file_path, content).map_err(|e| format!("Failed to write file: {}", e))?;
 
     Ok(file_path)
@@ -265,5 +268,29 @@ mod tests {
         let mapping = simple_mapping();
         let result = create_php_file(&unrelated, "MyService", PhpFileType::Class, root, &mapping);
         assert!(result.is_err());
+    }
+
+    #[test]
+    fn create_php_file_refuses_overwrite() {
+        let tmp = TempDir::new().unwrap();
+        let root = tmp.path();
+        let src = root.join("src");
+        fs::create_dir_all(&src).unwrap();
+
+        let mapping = simple_mapping();
+
+        // First creation succeeds.
+        let first = create_php_file(&src, "MyService", PhpFileType::Class, root, &mapping);
+        assert!(first.is_ok(), "first creation should succeed: {:?}", first);
+
+        // Second creation with the same name must be rejected.
+        let second = create_php_file(&src, "MyService", PhpFileType::Class, root, &mapping);
+        assert!(second.is_err(), "expected Err on overwrite attempt, got Ok");
+        let msg = second.unwrap_err();
+        assert!(
+            msg.contains("already exists"),
+            "error message should mention 'already exists', got: {}",
+            msg
+        );
     }
 }
