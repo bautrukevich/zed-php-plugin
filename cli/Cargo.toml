@@ -1,0 +1,19 @@
+[package]
+name = "php-tools-cli"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "php-tools"
+path = "src/main.rs"
+required-features = []
+
+[lib]
+name = "php_tools_cli"
+path = "src/lib.rs"
+
+[dependencies]
+php-tools-core = { path = "../core" }
+
+[dev-dependencies]
+tempfile = "3"

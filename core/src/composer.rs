@@ -106,6 +106,13 @@ impl Psr4Mapping {
     pub fn available_prefixes(&self) -> Vec<&str> {
         self.entries.iter().map(|(p, _)| p.as_str()).collect()
     }
+
+    /// Return the parsed PSR-4 entries as `(namespace_prefix, dir_path)` pairs.
+    ///
+    /// Entries are sorted longest-prefix-first (same order as stored internally).
+    pub fn entries(&self) -> &[(String, String)] {
+        &self.entries
+    }
 }
 
 #[cfg(test)]
