@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["DecodedWasm"],"fn":["decode","decode_reader","decode_world"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["Payload"],"struct":["AddMetadata","Authors","ComponentNames","Dependencies","Description","Homepage","Licenses","Metadata","ModuleNames","Producers","ProducersField","Revision","Source","Version"]};

@@ -1,1 +1,0 @@
-/Volumes/SSD/Code/zed-php-plugin/target/wasm32-wasip2/release/php_tools.wasm: /Volumes/SSD/Code/zed-php-plugin/core/src/composer.rs /Volumes/SSD/Code/zed-php-plugin/core/src/generator.rs /Volumes/SSD/Code/zed-php-plugin/core/src/lib.rs /Volumes/SSD/Code/zed-php-plugin/core/src/namespace.rs /Volumes/SSD/Code/zed-php-plugin/src/lib.rs

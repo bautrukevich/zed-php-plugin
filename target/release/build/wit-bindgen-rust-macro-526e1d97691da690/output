@@ -1,2 +1,0 @@
-cargo:rerun-if-changed=build.rs
-cargo:rustc-env=DEBUG_OUTPUT_DIR=/Volumes/SSD/Code/zed-php-plugin/target/release/build/wit-bindgen-rust-macro-526e1d97691da690/out

@@ -1,9 +1,0 @@
-(function() {
-    const implementors = Object.fromEntries([["futures_util",[["impl&lt;T: <a class=\"trait\" href=\"https://doc.rust-lang.org/1.94.0/core/convert/trait.AsRef.html\" title=\"trait core::convert::AsRef\">AsRef</a>&lt;[<a class=\"primitive\" href=\"https://doc.rust-lang.org/1.94.0/std/primitive.u8.html\">u8</a>]&gt;&gt; <a class=\"trait\" href=\"https://doc.rust-lang.org/1.94.0/core/convert/trait.AsRef.html\" title=\"trait core::convert::AsRef\">AsRef</a>&lt;[<a class=\"primitive\" href=\"https://doc.rust-lang.org/1.94.0/std/primitive.u8.html\">u8</a>]&gt; for <a class=\"struct\" href=\"futures_util/io/struct.Window.html\" title=\"struct futures_util::io::Window\">Window</a>&lt;T&gt;",0]]],["zed_extension_api",[["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.94.0/core/convert/trait.AsRef.html\" title=\"trait core::convert::AsRef\">AsRef</a>&lt;<a class=\"primitive\" href=\"https://doc.rust-lang.org/1.94.0/std/primitive.str.html\">str</a>&gt; for <a class=\"struct\" href=\"zed_extension_api/struct.ContextServerId.html\" title=\"struct zed_extension_api::ContextServerId\">ContextServerId</a>",0],["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.94.0/core/convert/trait.AsRef.html\" title=\"trait core::convert::AsRef\">AsRef</a>&lt;<a class=\"primitive\" href=\"https://doc.rust-lang.org/1.94.0/std/primitive.str.html\">str</a>&gt; for <a class=\"struct\" href=\"zed_extension_api/struct.LanguageServerId.html\" title=\"struct zed_extension_api::LanguageServerId\">LanguageServerId</a>",0]]]]);
-    if (window.register_implementors) {
-        window.register_implementors(implementors);
-    } else {
-        window.pending_implementors = implementors;
-    }
-})()
-//{"start":59,"fragment_lengths":[651,833]}
