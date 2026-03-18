@@ -1,0 +1,42 @@
+[
+  {
+    "label": "PHP: New Class",
+    "command": "php-tools",
+    "args": ["class", "$ZED_DIRNAME"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "PHP: New Interface",
+    "command": "php-tools",
+    "args": ["interface", "$ZED_DIRNAME"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "PHP: New Enum",
+    "command": "php-tools",
+    "args": ["enum", "$ZED_DIRNAME"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "PHP: New Trait",
+    "command": "php-tools",
+    "args": ["trait", "$ZED_DIRNAME"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "PHP: New Abstract Class",
+    "command": "php-tools",
+    "args": ["abstract", "$ZED_DIRNAME"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  }
+]
