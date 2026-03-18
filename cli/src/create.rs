@@ -40,7 +40,7 @@ pub fn dir_to_namespace(dir: &Path, composer_root: &Path, mapping: &Psr4Mapping)
             .collect::<Vec<_>>()
             .join("/");
         if s.is_empty() {
-            String::from("")
+            String::new()
         } else {
             format!("{}/", s)
         }
@@ -52,7 +52,8 @@ pub fn dir_to_namespace(dir: &Path, composer_root: &Path, mapping: &Psr4Mapping)
             return Some(prefix.clone());
         }
         if rel_str.starts_with(dir_path.as_str()) {
-            // rel_str is deeper than the mapped dir.
+            // `dir_path` always ends with '/' (normalized by Psr4Mapping::from_json),
+            // so this starts_with check cannot match across segment boundaries.
             let sub = &rel_str[dir_path.len()..]; // e.g. "Services/"
                                                   // Convert '/' separators to '\\' for PHP namespace, remove trailing '/'
             let sub_ns = sub.trim_end_matches('/').replace('/', "\\");
@@ -150,14 +151,15 @@ mod tests {
     #[test]
     fn find_composer_root_returns_none_when_absent() {
         let tmp = TempDir::new().unwrap();
-        // No composer.json anywhere under tmp
+        // No composer.json anywhere inside this temp tree.
         let nested = tmp.path().join("deep").join("dir");
         fs::create_dir_all(&nested).unwrap();
 
-        // We cannot guarantee the filesystem root has no composer.json, but we
-        // *can* assert that starting from inside a fresh temp dir with no
-        // composer.json returns None (the function walks up until the root).
-        // In practice tempfile dirs are under /tmp which has no composer.json.
+        // ASSUMPTION: no composer.json exists in any ancestor of the temp dir
+        // (i.e. /tmp and its parents on macOS/Linux). This holds in standard CI
+        // environments. If this test becomes flaky, the "finds two levels up"
+        // test already proves upward traversal terminates at the nearest ancestor,
+        // which is the stronger correctness guarantee.
         let result = find_composer_root(&nested);
         assert!(result.is_none());
     }
@@ -203,6 +205,18 @@ mod tests {
 
         let mapping = simple_mapping();
         assert_eq!(dir_to_namespace(&other, root, &mapping), None);
+    }
+
+    #[test]
+    fn dir_to_namespace_composer_root_itself_returns_none() {
+        // The composer_root directory is not itself a namespaced directory —
+        // PSR-4 entries map *subdirs* to prefixes, not the project root.
+        let tmp = TempDir::new().unwrap();
+        let root = tmp.path();
+        fs::create_dir(root.join("src")).unwrap();
+
+        let mapping = simple_mapping();
+        assert_eq!(dir_to_namespace(root, root, &mapping), None);
     }
 
     // -----------------------------------------------------------------------
