@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["AbiVariant","Bitcast","Instruction","LiftLower","WasmType"],"fn":["call","guest_export_needs_post_return","lift_from_memory","lower_to_memory","post_return"],"struct":["WasmSignature"],"trait":["Bindgen"]};

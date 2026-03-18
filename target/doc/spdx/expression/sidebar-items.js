@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["ExprNode","MinimizeError","Operator"],"struct":["Expression","ExpressionReq"]};

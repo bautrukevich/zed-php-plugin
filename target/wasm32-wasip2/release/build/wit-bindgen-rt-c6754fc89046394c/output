@@ -1,0 +1,2 @@
+cargo:rustc-link-lib=static=wit_bindgen_cabi_realloc0_41_0
+cargo:rustc-link-search=native=/Volumes/SSD/Code/zed-php-plugin/target/wasm32-wasip2/release/build/wit-bindgen-rt-c6754fc89046394c/out

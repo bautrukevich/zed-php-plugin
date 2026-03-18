@@ -1,0 +1,10 @@
+/Volumes/SSD/Code/zed-php-plugin/target/debug/deps/wit_bindgen_core-82199ff6d666f9ac.d: /Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/lib.rs /Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/abi.rs /Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/ns.rs /Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/source.rs /Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/types.rs /Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/path.rs
+
+/Volumes/SSD/Code/zed-php-plugin/target/debug/deps/libwit_bindgen_core-82199ff6d666f9ac.rmeta: /Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/lib.rs /Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/abi.rs /Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/ns.rs /Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/source.rs /Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/types.rs /Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/path.rs
+
+/Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/lib.rs:
+/Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/abi.rs:
+/Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/ns.rs:
+/Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/source.rs:
+/Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/types.rs:
+/Users/bautrukevich/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.41.0/src/path.rs:

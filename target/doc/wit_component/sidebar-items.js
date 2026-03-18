@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["DecodedWasm","StringEncoding","TypeKind"],"fn":["decode","decode_reader","embed_component_metadata","encode","targets"],"mod":["metadata"],"struct":["ComponentEncoder","Linker","OutputToString","WitPrinter"],"trait":["Output"]};

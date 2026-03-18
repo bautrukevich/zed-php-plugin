@@ -2,7 +2,7 @@ id = "php-tools"
 name = "PHP Tools"
 version = "0.1.0"
 schema_version = 1
-authors = ["Your Name <you@example.com>"]
+authors = ["Siarhei Bautrukevich <s.boltrukevich@gmail.com>"]
 description = "Create PHP files (class, interface, enum, trait, abstract class) with auto-resolved PSR-4 namespaces from composer.json."
 repository = "https://github.com/your-username/zed-php-plugin"
 

@@ -1,0 +1,1 @@
+/Users/bautrukevich/Library/Application\ Support/Zed/extensions/installed/php-tools/target/wasm32-wasip2/debug/php_tools.wasm: /Volumes/SSD/Code/zed-php-plugin/src/composer.rs /Volumes/SSD/Code/zed-php-plugin/src/generator.rs /Volumes/SSD/Code/zed-php-plugin/src/lib.rs /Volumes/SSD/Code/zed-php-plugin/src/namespace.rs

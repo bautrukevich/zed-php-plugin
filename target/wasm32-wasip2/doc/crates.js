@@ -1,0 +1,2 @@
+window.ALL_CRATES = ["bitflags","futures","futures_channel","futures_core","futures_executor","futures_io","futures_sink","futures_task","futures_util","itoa","memchr","once_cell","php_tools","pin_project_lite","serde","serde_core","serde_json","slab","wit_bindgen","wit_bindgen_rt","zed_extension_api","zmij"];
+//{"start":21,"fragment_lengths":[10,10,18,15,19,13,15,15,15,7,9,12,12,19,8,13,13,7,14,17,20,7]}

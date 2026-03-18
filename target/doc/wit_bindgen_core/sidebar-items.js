@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Direction"],"fn":["dealias","generated_preamble","name_package_module"],"macro":["uwrite","uwriteln"],"mod":["abi","source"],"struct":["Ns","TypeInfo","Types"],"trait":["AnonymousTypeGenerator","InterfaceGenerator","WorldGenerator"]};

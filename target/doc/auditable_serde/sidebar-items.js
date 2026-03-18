@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["DependencyKind","Source"],"struct":["Package","VersionInfo"]};

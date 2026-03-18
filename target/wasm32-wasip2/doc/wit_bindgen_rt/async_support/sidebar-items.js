@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["backpressure_set","block_on","future_new","spawn","stream_new","task_yield"],"struct":["ErrorContext","FutureReader","FutureWriter","StreamReader","StreamWriter"]};

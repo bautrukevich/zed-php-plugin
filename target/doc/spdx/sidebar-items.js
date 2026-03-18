@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["LicenseItem"],"fn":["exception_id","imprecise_license_id","license_id","license_version"],"mod":["error","expression","identifiers","lexer"],"struct":["ExceptionId","LicenseId","LicenseReq","Licensee"]};

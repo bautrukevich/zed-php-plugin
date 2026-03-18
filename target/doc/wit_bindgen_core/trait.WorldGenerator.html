@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="API documentation for the Rust `WorldGenerator` trait in crate `wit_bindgen_core`."><title>WorldGenerator in wit_bindgen_core - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-77263533.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="wit_bindgen_core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.94.0 (4a4ef493e 2026-03-02)" data-channel="1.94.0" data-search-js="search-9e2438ea.js" data-stringdex-js="stringdex-b897f86f.js" data-settings-js="settings-c38705f0.js" ><script src="../static.files/storage-e2aeef58.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-7bab91a1.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-ffcac47a.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">WorldGenerator</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../wit_bindgen_core/index.html">wit_<wbr>bindgen_<wbr>core</a><span class="version">0.41.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">World<wbr>Generator</a></h2><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.export_funcs" title="export_funcs">export_funcs</a></li><li><a href="#tymethod.export_interface" title="export_interface">export_interface</a></li><li><a href="#tymethod.finish" title="finish">finish</a></li><li><a href="#tymethod.import_funcs" title="import_funcs">import_funcs</a></li><li><a href="#tymethod.import_interface" title="import_interface">import_interface</a></li><li><a href="#tymethod.import_types" title="import_types">import_types</a></li></ul><h3><a href="#provided-methods">Provided Methods</a></h3><ul class="block"><li><a href="#method.finish_imports" title="finish_imports">finish_imports</a></li><li><a href="#method.generate" title="generate">generate</a></li><li><a href="#method.pre_export_interface" title="pre_export_interface">pre_export_interface</a></li><li><a href="#method.preprocess" title="preprocess">preprocess</a></li></ul><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate wit_<wbr>bindgen_<wbr>core</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="index.html">wit_bindgen_core</a></div><h1>Trait <span class="trait">World<wbr>Generator</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/wit_bindgen_core/lib.rs.html#23-133">Source</a> </span></div><pre class="rust item-decl"><code>pub trait WorldGenerator {
+    // Required methods
+    fn <a href="#tymethod.import_interface" class="fn">import_interface</a>(
+        &amp;mut self,
+        resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+        name: &amp;<a class="enum" href="../wit_parser/enum.WorldKey.html" title="enum wit_parser::WorldKey">WorldKey</a>,
+        iface: <a class="type" href="../wit_parser/type.InterfaceId.html" title="type wit_parser::InterfaceId">InterfaceId</a>,
+        files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+    ) -&gt; <a class="type" href="../anyhow/type.Result.html" title="type anyhow::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.unit.html">()</a>&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.export_interface" class="fn">export_interface</a>(
+        &amp;mut self,
+        resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+        name: &amp;<a class="enum" href="../wit_parser/enum.WorldKey.html" title="enum wit_parser::WorldKey">WorldKey</a>,
+        iface: <a class="type" href="../wit_parser/type.InterfaceId.html" title="type wit_parser::InterfaceId">InterfaceId</a>,
+        files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+    ) -&gt; <a class="type" href="../anyhow/type.Result.html" title="type anyhow::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.unit.html">()</a>&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.import_funcs" class="fn">import_funcs</a>(
+        &amp;mut self,
+        resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+        world: <a class="type" href="../wit_parser/type.WorldId.html" title="type wit_parser::WorldId">WorldId</a>,
+        funcs: &amp;[(&amp;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.str.html">str</a>, &amp;<a class="struct" href="../wit_parser/struct.Function.html" title="struct wit_parser::Function">Function</a>)],
+        files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+    );
+<span class="item-spacer"></span>    fn <a href="#tymethod.export_funcs" class="fn">export_funcs</a>(
+        &amp;mut self,
+        resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+        world: <a class="type" href="../wit_parser/type.WorldId.html" title="type wit_parser::WorldId">WorldId</a>,
+        funcs: &amp;[(&amp;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.str.html">str</a>, &amp;<a class="struct" href="../wit_parser/struct.Function.html" title="struct wit_parser::Function">Function</a>)],
+        files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+    ) -&gt; <a class="type" href="../anyhow/type.Result.html" title="type anyhow::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.unit.html">()</a>&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.import_types" class="fn">import_types</a>(
+        &amp;mut self,
+        resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+        world: <a class="type" href="../wit_parser/type.WorldId.html" title="type wit_parser::WorldId">WorldId</a>,
+        types: &amp;[(&amp;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.str.html">str</a>, <a class="type" href="../wit_parser/type.TypeId.html" title="type wit_parser::TypeId">TypeId</a>)],
+        files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+    );
+<span class="item-spacer"></span>    fn <a href="#tymethod.finish" class="fn">finish</a>(
+        &amp;mut self,
+        resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+        world: <a class="type" href="../wit_parser/type.WorldId.html" title="type wit_parser::WorldId">WorldId</a>,
+        files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+    ) -&gt; <a class="type" href="../anyhow/type.Result.html" title="type anyhow::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.unit.html">()</a>&gt;;
+
+    // Provided methods
+    fn <a href="#method.generate" class="fn">generate</a>(
+        &amp;mut self,
+        resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+        id: <a class="type" href="../wit_parser/type.WorldId.html" title="type wit_parser::WorldId">WorldId</a>,
+        files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+    ) -&gt; <a class="type" href="../anyhow/type.Result.html" title="type anyhow::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.unit.html">()</a>&gt; { ... }
+<span class="item-spacer"></span>    fn <a href="#method.finish_imports" class="fn">finish_imports</a>(
+        &amp;mut self,
+        resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+        world: <a class="type" href="../wit_parser/type.WorldId.html" title="type wit_parser::WorldId">WorldId</a>,
+        files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+    ) { ... }
+<span class="item-spacer"></span>    fn <a href="#method.preprocess" class="fn">preprocess</a>(&amp;mut self, resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>, world: <a class="type" href="../wit_parser/type.WorldId.html" title="type wit_parser::WorldId">WorldId</a>) { ... }
+<span class="item-spacer"></span>    fn <a href="#method.pre_export_interface" class="fn">pre_export_interface</a>(
+        &amp;mut self,
+        resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+        files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+    ) -&gt; <a class="type" href="../anyhow/type.Result.html" title="type anyhow::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.unit.html">()</a>&gt; { ... }
+}</code></pre><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><section id="tymethod.import_interface" class="method"><a class="src rightside" href="../src/wit_bindgen_core/lib.rs.html#90-96">Source</a><h4 class="code-header">fn <a href="#tymethod.import_interface" class="fn">import_interface</a>(
+    &amp;mut self,
+    resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+    name: &amp;<a class="enum" href="../wit_parser/enum.WorldKey.html" title="enum wit_parser::WorldKey">WorldKey</a>,
+    iface: <a class="type" href="../wit_parser/type.InterfaceId.html" title="type wit_parser::InterfaceId">InterfaceId</a>,
+    files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+) -&gt; <a class="type" href="../anyhow/type.Result.html" title="type anyhow::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.unit.html">()</a>&gt;</h4></section><section id="tymethod.export_interface" class="method"><a class="src rightside" href="../src/wit_bindgen_core/lib.rs.html#104-110">Source</a><h4 class="code-header">fn <a href="#tymethod.export_interface" class="fn">export_interface</a>(
+    &amp;mut self,
+    resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+    name: &amp;<a class="enum" href="../wit_parser/enum.WorldKey.html" title="enum wit_parser::WorldKey">WorldKey</a>,
+    iface: <a class="type" href="../wit_parser/type.InterfaceId.html" title="type wit_parser::InterfaceId">InterfaceId</a>,
+    files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+) -&gt; <a class="type" href="../anyhow/type.Result.html" title="type anyhow::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.unit.html">()</a>&gt;</h4></section><section id="tymethod.import_funcs" class="method"><a class="src rightside" href="../src/wit_bindgen_core/lib.rs.html#111-117">Source</a><h4 class="code-header">fn <a href="#tymethod.import_funcs" class="fn">import_funcs</a>(
+    &amp;mut self,
+    resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+    world: <a class="type" href="../wit_parser/type.WorldId.html" title="type wit_parser::WorldId">WorldId</a>,
+    funcs: &amp;[(&amp;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.str.html">str</a>, &amp;<a class="struct" href="../wit_parser/struct.Function.html" title="struct wit_parser::Function">Function</a>)],
+    files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+)</h4></section><section id="tymethod.export_funcs" class="method"><a class="src rightside" href="../src/wit_bindgen_core/lib.rs.html#118-124">Source</a><h4 class="code-header">fn <a href="#tymethod.export_funcs" class="fn">export_funcs</a>(
+    &amp;mut self,
+    resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+    world: <a class="type" href="../wit_parser/type.WorldId.html" title="type wit_parser::WorldId">WorldId</a>,
+    funcs: &amp;[(&amp;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.str.html">str</a>, &amp;<a class="struct" href="../wit_parser/struct.Function.html" title="struct wit_parser::Function">Function</a>)],
+    files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+) -&gt; <a class="type" href="../anyhow/type.Result.html" title="type anyhow::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.unit.html">()</a>&gt;</h4></section><section id="tymethod.import_types" class="method"><a class="src rightside" href="../src/wit_bindgen_core/lib.rs.html#125-131">Source</a><h4 class="code-header">fn <a href="#tymethod.import_types" class="fn">import_types</a>(
+    &amp;mut self,
+    resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+    world: <a class="type" href="../wit_parser/type.WorldId.html" title="type wit_parser::WorldId">WorldId</a>,
+    types: &amp;[(&amp;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.str.html">str</a>, <a class="type" href="../wit_parser/type.TypeId.html" title="type wit_parser::TypeId">TypeId</a>)],
+    files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+)</h4></section><section id="tymethod.finish" class="method"><a class="src rightside" href="../src/wit_bindgen_core/lib.rs.html#132">Source</a><h4 class="code-header">fn <a href="#tymethod.finish" class="fn">finish</a>(
+    &amp;mut self,
+    resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+    world: <a class="type" href="../wit_parser/type.WorldId.html" title="type wit_parser::WorldId">WorldId</a>,
+    files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+) -&gt; <a class="type" href="../anyhow/type.Result.html" title="type anyhow::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.unit.html">()</a>&gt;</h4></section></div><h2 id="provided-methods" class="section-header">Provided Methods<a href="#provided-methods" class="anchor">§</a></h2><div class="methods"><section id="method.generate" class="method"><a class="src rightside" href="../src/wit_bindgen_core/lib.rs.html#24-80">Source</a><h4 class="code-header">fn <a href="#method.generate" class="fn">generate</a>(
+    &amp;mut self,
+    resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+    id: <a class="type" href="../wit_parser/type.WorldId.html" title="type wit_parser::WorldId">WorldId</a>,
+    files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+) -&gt; <a class="type" href="../anyhow/type.Result.html" title="type anyhow::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.unit.html">()</a>&gt;</h4></section><section id="method.finish_imports" class="method"><a class="src rightside" href="../src/wit_bindgen_core/lib.rs.html#82-84">Source</a><h4 class="code-header">fn <a href="#method.finish_imports" class="fn">finish_imports</a>(
+    &amp;mut self,
+    resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+    world: <a class="type" href="../wit_parser/type.WorldId.html" title="type wit_parser::WorldId">WorldId</a>,
+    files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+)</h4></section><section id="method.preprocess" class="method"><a class="src rightside" href="../src/wit_bindgen_core/lib.rs.html#86-88">Source</a><h4 class="code-header">fn <a href="#method.preprocess" class="fn">preprocess</a>(&amp;mut self, resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>, world: <a class="type" href="../wit_parser/type.WorldId.html" title="type wit_parser::WorldId">WorldId</a>)</h4></section><details class="toggle method-toggle" open><summary><section id="method.pre_export_interface" class="method"><a class="src rightside" href="../src/wit_bindgen_core/lib.rs.html#99-102">Source</a><h4 class="code-header">fn <a href="#method.pre_export_interface" class="fn">pre_export_interface</a>(
+    &amp;mut self,
+    resolve: &amp;<a class="struct" href="../wit_parser/resolve/struct.Resolve.html" title="struct wit_parser::resolve::Resolve">Resolve</a>,
+    files: &amp;mut <a class="struct" href="source/struct.Files.html" title="struct wit_bindgen_core::source::Files">Files</a>,
+) -&gt; <a class="type" href="../anyhow/type.Result.html" title="type anyhow::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.94.0/std/primitive.unit.html">()</a>&gt;</h4></section></summary><div class="docblock"><p>Called before any exported interfaces are generated.</p>
+</div></details></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"></div><script src="../trait.impl/wit_bindgen_core/trait.WorldGenerator.js" async></script></section></div></main></body></html>

@@ -1,12 +1,9 @@
-use zed_extension_api as zed;
 use zed::{Extension, SlashCommand, SlashCommandOutput, SlashCommandOutputSection, Worktree};
+use zed_extension_api as zed;
 
-mod composer;
-mod generator;
-mod namespace;
-
-use composer::Psr4Mapping;
-use generator::{generate, PhpFileType};
+use php_tools_core::composer::Psr4Mapping;
+use php_tools_core::generator::{generate, PhpFileType};
+use php_tools_core::namespace;
 
 struct PhpToolsExtension;
 
@@ -36,16 +33,15 @@ impl Extension for PhpToolsExtension {
             ));
         }
 
-        let worktree = worktree.ok_or(
-            "No project is open. Open a folder containing a composer.json first.",
-        )?;
+        let worktree = worktree
+            .ok_or("No project is open. Open a folder containing a composer.json first.")?;
 
         let file_type = match command.name.as_str() {
-            "php-class"     => PhpFileType::Class,
+            "php-class" => PhpFileType::Class,
             "php-interface" => PhpFileType::Interface,
-            "php-enum"      => PhpFileType::Enum,
-            "php-trait"     => PhpFileType::Trait,
-            "php-abstract"  => PhpFileType::AbstractClass,
+            "php-enum" => PhpFileType::Enum,
+            "php-trait" => PhpFileType::Trait,
+            "php-abstract" => PhpFileType::AbstractClass,
             other => return Err(format!("Unknown command: {}", other)),
         };
 
@@ -103,13 +99,11 @@ fn write_file_via_sh(absolute_path: &str, content: &str) -> Result<(), String> {
 
     let dir = parent_dir(absolute_path);
     let b64 = base64_encode(content.as_bytes());
-    let safe_dir  = shell_single_quote(&dir);
+    let safe_dir = shell_single_quote(&dir);
     let safe_path = shell_single_quote(absolute_path);
 
     // mkdir -p creates all missing directories; base64 -d decodes content without escaping risk.
-    let cmd = format!(
-        "mkdir -p {safe_dir} && printf '%s' '{b64}' | base64 -d > {safe_path}"
-    );
+    let cmd = format!("mkdir -p {safe_dir} && printf '%s' '{b64}' | base64 -d > {safe_path}");
 
     let output = Command::new("sh")
         .args(["-c", &cmd])
@@ -142,8 +136,7 @@ fn shell_single_quote(s: &str) -> String {
 
 /// Pure Rust standard base64 encoder (no external crate needed).
 fn base64_encode(input: &[u8]) -> String {
-    const TABLE: &[u8] =
-        b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    const TABLE: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     let mut out = String::with_capacity((input.len() + 2) / 3 * 4);
     for chunk in input.chunks(3) {
         let b0 = chunk[0] as u32;
@@ -152,8 +145,16 @@ fn base64_encode(input: &[u8]) -> String {
         let n = (b0 << 16) | (b1 << 8) | b2;
         out.push(TABLE[((n >> 18) & 63) as usize] as char);
         out.push(TABLE[((n >> 12) & 63) as usize] as char);
-        out.push(if chunk.len() > 1 { TABLE[((n >> 6) & 63) as usize] as char } else { '=' });
-        out.push(if chunk.len() > 2 { TABLE[(n & 63) as usize] as char } else { '=' });
+        out.push(if chunk.len() > 1 {
+            TABLE[((n >> 6) & 63) as usize] as char
+        } else {
+            '='
+        });
+        out.push(if chunk.len() > 2 {
+            TABLE[(n & 63) as usize] as char
+        } else {
+            '='
+        });
     }
     out
 }
