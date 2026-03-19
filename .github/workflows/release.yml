@@ -75,17 +75,17 @@ jobs:
         with:
           path: artifacts
 
-      - name: Rename binaries for release
+      - name: Collect binaries for release
         run: |
+          mkdir -p release
           for dir in artifacts/php-tools-*/; do
             target=$(basename "$dir")
-            mv "$dir/php-tools" "artifacts/${target}"
-            rmdir "$dir"
+            cp "$dir/php-tools" "release/${target}"
           done
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           name: ${{ github.ref_name }}
-          files: artifacts/php-tools-*
+          files: release/php-tools-*
           generate_release_notes: true
